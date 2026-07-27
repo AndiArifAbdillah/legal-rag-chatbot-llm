@@ -1,0 +1,33 @@
+TAUTAN REPOSITORI HUGGING FACE - PROYEK AKHIR PGABL
+====================================================
+
+Nama Siswa : Andi Arif Abdillah
+Kelas      : Pengembangan Generative AI berbasis LLM
+Submission : Proyek Akhir - Fine-tuned Chatbot Tim Legal berbasis RAG
+
+
+1. Model Hasil Fine-Tuning (SFT, merged_16bit)
+   https://huggingface.co/AndiArifAbdillah/Qwen2.5-1.5B-Instruct-ID-PGABL
+
+2. Adapter LoRA Hasil Fine-Tuning
+   https://huggingface.co/AndiArifAbdillah/Qwen2.5-1.5B-Instruct-ID-PGABL-lora
+
+3. Model Hasil GRPO (merged_16bit) - dipakai sebagai generator pada pipeline RAG
+   https://huggingface.co/AndiArifAbdillah/Qwen2.5-1.5B-Instruct-ID-PGABL-GRPO
+
+
+DETAIL TEKNIS
+-------------
+Base model : unsloth/Qwen2.5-1.5B  (versi BASE, bukan instruct pihak ketiga)
+Dataset    : Ichsan2895/alpaca-gpt4-indonesian
+Metode     : QLoRA 4-bit NF4 + double quantization, LoRA pada MHA + FFN
+Push       : model.push_to_hub_merged(..., save_method="merged_16bit")
+
+Dokumen knowledge RAG (keempatnya dipakai seluruhnya):
+  - PP Nomor 5 Tahun 2021  : Perizinan Berusaha Berbasis Risiko
+  - PP Nomor 35 Tahun 2021 : PKWT, Alih Daya, Waktu Kerja & Istirahat, PHK
+  - PP Nomor 51 Tahun 2023 : Perubahan PP 36/2021 tentang Pengupahan
+  - UU Nomor 6 Tahun 2023  : Penetapan Perppu 2/2022 tentang Cipta Kerja
+
+Ketiga repositori di atas bersifat PUBLIC. Tautannya menjadi aktif setelah
+Notebook 1 dan Notebook 2 dijalankan dan model terunggah ke Hugging Face.

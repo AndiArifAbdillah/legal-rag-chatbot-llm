@@ -1,0 +1,56 @@
+# =============================================================================
+# Proyek Akhir PGABL — Fine-tuned Chatbot Tim Legal berbasis RAG
+# =============================================================================
+# Lingkungan pengembangan : Google Colab (T4 GPU, free tier), Python 3.10+
+#
+# Cara memasang:
+#   pip install -r requirements.txt
+#
+# Catatan: pasang `unsloth` LEBIH DULU bila memasang manual. Unsloth menarik
+# versi transformers/trl/peft yang sudah dipastikan saling kompatibel, sehingga
+# memasangnya belakangan berisiko menimpa versi tersebut.
+# =============================================================================
+
+# --- Inti fine-tuning (Kriteria 1) -------------------------------------------
+unsloth>=2024.12.0
+unsloth_zoo>=2024.12.0
+torch>=2.4.0
+transformers>=4.46.0
+trl>=0.12.0                  # SFTTrainer + GRPOTrainer
+peft>=0.13.0                 # adapter LoRA
+accelerate>=1.0.0
+bitsandbytes>=0.44.0         # kuantisasi 4-bit NF4 + double quantization
+datasets>=3.0.0
+sentencepiece>=0.2.0
+xformers>=0.0.28
+
+# --- Evaluasi & logging ------------------------------------------------------
+rouge-score>=0.1.2           # metrik ROUGE-L untuk correctness_reward (GRPO)
+wandb>=0.18.0                # logging kurva loss & reward
+matplotlib>=3.7.0
+numpy>=1.26.0
+pandas>=2.0.0
+
+# --- Pipeline RAG (Kriteria 2) -----------------------------------------------
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-huggingface>=0.1.0
+langchain-text-splitters>=0.3.0
+langchain-chroma>=0.1.4
+
+# --- Vector database lokal ---------------------------------------------------
+faiss-cpu>=1.8.0             # indeks utama pencarian semantik
+chromadb>=0.5.0              # penyimpanan child chunk (Parent-Child Retriever)
+
+# --- Retrieval & reranking ---------------------------------------------------
+rank_bm25>=0.2.2             # retriever berbasis keyword (komponen Ensemble)
+sentence-transformers>=3.0.0 # model embedding open-source + Cross-Encoder reranker
+
+# --- Pemrosesan dokumen & utilitas -------------------------------------------
+pypdf>=5.0.0                 # loader PDF
+gdown>=5.2.0                 # unduh dokumen UU dari Google Drive
+ddgs>=6.0.0                  # DuckDuckGo Search (fallback saat skor Top-1 < threshold)
+gradio>=4.44.0               # antarmuka sederhana
+huggingface_hub>=0.26.0
+ipython>=8.0.0

@@ -1,0 +1,33 @@
+# Artefak model & indeks (besar, dihasilkan ulang oleh notebook)
+adapters/
+outputs/
+faiss_index_uu/
+chroma_parent_child*/
+*.safetensors
+*.bin
+*.gguf
+
+# Dokumen sumber (unduh dari tautan Google Drive pada panduan)
+dokumen_uu/
+*.pdf
+
+# Arsip submission
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Rahasia — jangan pernah di-commit
+.env
+*.key
+secrets.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
